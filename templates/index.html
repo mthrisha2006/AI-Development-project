@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College FAQ Helper</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fc;
+            color: #1e293b;
+        }
+
+        header {
+            background: linear-gradient(135deg, #172554, #4338ca);
+            color: white;
+            padding: 25px 8%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 15px 55px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            font-size: 16px;
+        }
+
+        .search-box {
+            max-width: 550px;
+            margin: 30px auto 0;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 17px 20px;
+            border: none;
+            outline: none;
+            border-radius: 12px;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            color: #172554;
+        }
+
+        .section-title p {
+            color: #64748b;
+            margin-top: 10px;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .faq {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            border: 1px solid #e8ecf5;
+        }
+
+        .faq:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.09);
+        }
+
+        .faq h3 {
+            color: #3730a3;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .faq p {
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .help {
+            margin-top: 40px;
+            background: #e0e7ff;
+            padding: 30px;
+            text-align: center;
+            border-radius: 15px;
+        }
+
+        .help h3 {
+            color: #312e81;
+            margin-bottom: 10px;
+        }
+
+        .help p {
+            color: #475569;
+        }
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+        }
+
+        .no-result {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+            grid-column: 1 / -1;
+        }
+
+        @media(max-width: 650px) {
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            header {
+                padding: 20px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <div class="logo">🎓 CampusHelp</div>
+        <div>College Support Portal</div>
+    </nav>
+
+    <div class="hero">
+        <h1>College FAQ Helper</h1>
+        <p>Your one-stop destination for all college-related information.</p>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search your questions..."
+            >
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="section-title">
+        <h2>Frequently Asked Questions</h2>
+        <p>Find quick answers to your college questions</p>
+    </div>
+
+    <div class="faq-grid" id="faqGrid">
+
+        {% for faq in faqs %}
+        <div class="faq">
+            <h3>{{ faq.question }}</h3>
+            <p>{{ faq.answer }}</p>
+        </div>
+        {% endfor %}
+
+        <div class="no-result" id="noResult">
+            No matching questions found.
+        </div>
+
+    </div>
+
+    <div class="help">
+        <h3>Need More Help?</h3>
+        <p>Contact your college administration office for further assistance.</p>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 CampusHelp | College FAQ Helper</p>
+</footer>
+
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const faqs = document.querySelectorAll(".faq");
+    const noResult = document.getElementById("noResult");
+
+    searchInput.addEventListener("input", function() {
+        const search = this.value.toLowerCase();
+        let count = 0;
+
+        faqs.forEach(faq => {
+            const text = faq.innerText.toLowerCase();
+
+            if (text.includes(search)) {
+                faq.style.display = "block";
+                count++;
+            } else {
+                faq.style.display = "none";
+            }
+        });
+
+        noResult.style.display = count === 0 ? "block" : "none";
+    });
+</script>
+
+</body>
+</html>
